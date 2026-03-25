@@ -1,1135 +1,3164 @@
 {
-  "collection": {
-    "info": {
-      "_postman_id": "fb82eaba-3388-41d3-b8e7-029ddbb0b9f4",
-      "name": "API - Gestão de Restaurantes",
-      "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-      "createdAt": "2026-01-20T17:20:24.000Z",
-      "updatedAt": "2026-01-21T02:28:54.000Z",
-      "lastUpdatedBy": "36899625",
-      "uid": "36899625-fb82eaba-3388-41d3-b8e7-029ddbb0b9f4"
+  "info": {
+    "_postman_id": "7ae516b1-89c4-4be0-87eb-a3a0d153232e",
+    "name": "API - Gestão de Restaurantes - Coleção Atualizada (Fases 1 e 2)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "pm.collectionVariables.set('timestamp', String(Date.now()));",
+          "if (!pm.collectionVariables.get('baseUrl')) pm.collectionVariables.set('baseUrl', 'http://localhost:8080/api/v1');",
+          "if (!pm.collectionVariables.get('seedOwnerLogin')) pm.collectionVariables.set('seedOwnerLogin', 'dono');",
+          "if (!pm.collectionVariables.get('seedOwnerPassword')) pm.collectionVariables.set('seedOwnerPassword', 'Senha@123');",
+          "if (!pm.collectionVariables.get('seedClienteLogin')) pm.collectionVariables.set('seedClienteLogin', 'joao');",
+          "if (!pm.collectionVariables.get('seedClientePassword')) pm.collectionVariables.set('seedClientePassword', 'Senha@123');",
+          "if (!pm.collectionVariables.get('createdUserPassword')) pm.collectionVariables.set('createdUserPassword', 'Senha@123');",
+          "if (!pm.collectionVariables.get('createdUserNewPassword')) pm.collectionVariables.set('createdUserNewPassword', 'NovaSenha@123');",
+          "if (!pm.collectionVariables.get('createdUserName')) pm.collectionVariables.set('createdUserName', 'Cliente Runner ' + pm.collectionVariables.get('timestamp'));",
+          "if (!pm.collectionVariables.get('createdUserEmail')) pm.collectionVariables.set('createdUserEmail', 'cliente.runner.' + pm.collectionVariables.get('timestamp') + '@email.com');",
+          "if (!pm.collectionVariables.get('createdUserLogin')) pm.collectionVariables.set('createdUserLogin', 'cliente_runner_' + pm.collectionVariables.get('timestamp'));",
+          "if (!pm.collectionVariables.get('createdOwnerName')) pm.collectionVariables.set('createdOwnerName', 'Dono Runner ' + pm.collectionVariables.get('timestamp'));",
+          "if (!pm.collectionVariables.get('createdOwnerEmail')) pm.collectionVariables.set('createdOwnerEmail', 'dono.runner.' + pm.collectionVariables.get('timestamp') + '@email.com');",
+          "if (!pm.collectionVariables.get('createdOwnerLogin')) pm.collectionVariables.set('createdOwnerLogin', 'dono_runner_' + pm.collectionVariables.get('timestamp'));",
+          "if (!pm.collectionVariables.get('createdTipoUsuarioNome')) pm.collectionVariables.set('createdTipoUsuarioNome', 'TIPO_TESTE_' + pm.collectionVariables.get('timestamp'));",
+          "if (!pm.collectionVariables.get('updatedTipoUsuarioNome')) pm.collectionVariables.set('updatedTipoUsuarioNome', 'TIPO_TESTE_ATUALIZADO_' + pm.collectionVariables.get('timestamp'));",
+          "if (!pm.collectionVariables.get('createdRestaurantName')) pm.collectionVariables.set('createdRestaurantName', 'Restaurante Runner ' + pm.collectionVariables.get('timestamp'));",
+          "if (!pm.collectionVariables.get('updatedRestaurantName')) pm.collectionVariables.set('updatedRestaurantName', 'Restaurante Runner Atualizado ' + pm.collectionVariables.get('timestamp'));",
+          "if (!pm.collectionVariables.get('createdItemName')) pm.collectionVariables.set('createdItemName', 'Prato Runner ' + pm.collectionVariables.get('timestamp'));",
+          "if (!pm.collectionVariables.get('updatedItemName')) pm.collectionVariables.set('updatedItemName', 'Prato Runner Atualizado ' + pm.collectionVariables.get('timestamp'));"
+        ]
+      }
     },
-    "item": [
-      {
-        "name": "Usuários",
-        "item": [
-          {
-            "name": "Usuário: Cadastro ok",
-            "event": [
-              {
-                "listen": "test",
-                "script": {
-                  "id": "e6f156ea-e8de-49c7-bff1-58e666e3b1e1",
-                  "exec": [
-                    "pm.test(\"Status deve ser 201\", function () {\r",
-                    "  pm.expect([201]).to.include(pm.response.code);\r",
-                    "});\r",
-                    "\r",
-                    "const body = pm.response.json();\r",
-                    "\r",
-                    "pm.test(\"Resposta deve ter id\", function () {\r",
-                    "  pm.expect(body).to.have.property(\"id\");\r",
-                    "});\r",
-                    "\r",
-                    "pm.collectionVariables.set(\"usuarioId\", body.id);\r",
-                    "pm.collectionVariables.set(\"usuario_login\", body.login);\r",
-                    "pm.collectionVariables.set(\"usuario_email\", body.email);\r",
-                    "pm.collectionVariables.set(\"usuario_nome\", body.nome);\r",
-                    ""
-                  ],
-                  "type": "text/javascript",
-                  "packages": {
-
-                  },
-                  "requests": {
-
-                  }
-                }
-              }
-            ],
-            "id": "a1976e0f-3ac1-4b48-a1a6-564588d3fc0f",
-            "protocolProfileBehavior": {
-              "disableBodyPruning": true
-            },
-            "request": {
-              "auth": {
-                "type": "bearer",
-                "bearer": [
-                  {
-                    "key": "token",
-                    "value": "{{jwt_token}}",
-                    "type": "string"
-                  }
-                ]
-              },
-              "method": "POST",
-              "header": [],
-              "body": {
-                "mode": "raw",
-                "raw": "{\r\n  \"nome\": \"Rafael Costa\",\r\n  \"email\": \"rafael.costa@example.com\",\r\n  \"login\": \"rafael.costa\",\r\n  \"senha\": \"Senha@123\",\r\n  \"perfilTipo\": \"DONO_RESTAURANTE\",\r\n  \"endereco\": {\r\n    \"rua\": \"Rua das Flores\",\r\n    \"numero\": \"123\",\r\n    \"complemento\": \"Apto 12\",\r\n    \"bairro\": \"Centro\",\r\n    \"cidade\": \"São Paulo\",\r\n    \"estado\": \"SP\",\r\n    \"cep\": \"01000-000\"\r\n  }\r\n}\r\n",
-                "options": {
-                  "raw": {
-                    "language": "json"
-                  }
-                }
-              },
-              "url": {
-                "raw": "{{baseUrl}}/usuarios",
-                "host": [
-                  "{{baseUrl}}"
-                ],
-                "path": [
-                  "usuarios"
-                ]
-              }
-            },
-            "response": [],
-            "createdAt": "2026-01-20T17:20:25.000Z",
-            "updatedAt": "2026-01-20T17:20:25.000Z",
-            "uid": "36899625-a1976e0f-3ac1-4b48-a1a6-564588d3fc0f"
-          },
-          {
-            "name": "Usuário: Cadastro sem endereço ok",
-            "event": [
-              {
-                "listen": "test",
-                "script": {
-                  "id": "72e80227-86ed-4d6a-a1a0-6ad22e7427dc",
-                  "exec": [
-                    "pm.test(\"Status deve ser 201\", function () {\r",
-                    "  pm.expect([201]).to.include(pm.response.code);\r",
-                    "});\r",
-                    "\r",
-                    "const body = pm.response.json();\r",
-                    "\r",
-                    "pm.test(\"Resposta deve ter id\", function () {\r",
-                    "  pm.expect(body).to.have.property(\"id\");\r",
-                    "});\r",
-                    ""
-                  ],
-                  "type": "text/javascript",
-                  "packages": {
-
-                  },
-                  "requests": {
-
-                  }
-                }
-              }
-            ],
-            "id": "b05bb705-6a22-4f88-862b-661d5eaed5c1",
-            "protocolProfileBehavior": {
-              "disableBodyPruning": true
-            },
-            "request": {
-              "auth": {
-                "type": "bearer",
-                "bearer": [
-                  {
-                    "key": "token",
-                    "value": "{{jwt_token}}",
-                    "type": "string"
-                  }
-                ]
-              },
-              "method": "POST",
-              "header": [],
-              "body": {
-                "mode": "raw",
-                "raw": "{\r\n  \"nome\": \"Maria Silva\",\r\n  \"email\": \"maria.silva@example.com\",\r\n  \"login\": \"maria.silva\",\r\n  \"senha\": \"Senha@123\",\r\n  \"perfilTipo\": \"CLIENTE\"\r\n}\r\n",
-                "options": {
-                  "raw": {
-                    "language": "json"
-                  }
-                }
-              },
-              "url": {
-                "raw": "{{baseUrl}}/usuarios",
-                "host": [
-                  "{{baseUrl}}"
-                ],
-                "path": [
-                  "usuarios"
-                ]
-              }
-            },
-            "response": [],
-            "createdAt": "2026-01-20T17:20:25.000Z",
-            "updatedAt": "2026-01-20T17:20:25.000Z",
-            "uid": "36899625-b05bb705-6a22-4f88-862b-661d5eaed5c1"
-          },
-          {
-            "name": "Usuário: Cadastro faltando dados",
-            "event": [
-              {
-                "listen": "test",
-                "script": {
-                  "id": "c87875c1-58c2-4cbf-bcae-066f1ff5eaf8",
-                  "exec": [
-                    "pm.test(\"Deve falhar com 400\", function () {\r",
-                    "  pm.expect(pm.response.code).to.equal(400);\r",
-                    "});\r",
-                    ""
-                  ],
-                  "type": "text/javascript",
-                  "packages": {
-
-                  },
-                  "requests": {
-
-                  }
-                }
-              }
-            ],
-            "id": "3d15ab70-e229-48c2-bf68-3215cd4c716a",
-            "protocolProfileBehavior": {
-              "disableBodyPruning": true
-            },
-            "request": {
-              "auth": {
-                "type": "bearer",
-                "bearer": [
-                  {
-                    "key": "token",
-                    "value": "{{jwt_token}}",
-                    "type": "string"
-                  }
-                ]
-              },
-              "method": "POST",
-              "header": [],
-              "body": {
-                "mode": "raw",
-                "raw": "{\r\n  \"nome\": \"\",\r\n  \"email\": \"email_errado\",\r\n  \"login\": \"\",\r\n  \"senha\": \"\"\r\n}",
-                "options": {
-                  "raw": {
-                    "language": "json"
-                  }
-                }
-              },
-              "url": {
-                "raw": "{{baseUrl}}/usuarios",
-                "host": [
-                  "{{baseUrl}}"
-                ],
-                "path": [
-                  "usuarios"
-                ]
-              }
-            },
-            "response": [],
-            "createdAt": "2026-01-20T17:20:25.000Z",
-            "updatedAt": "2026-01-20T17:20:25.000Z",
-            "uid": "36899625-3d15ab70-e229-48c2-bf68-3215cd4c716a"
-          },
-          {
-            "name": "Usuário: Cadastro com login e email duplicado",
-            "event": [
-              {
-                "listen": "test",
-                "script": {
-                  "id": "e287222d-1448-442b-a777-f09559665aaf",
-                  "exec": [
-                    "pm.test(\"Duplicado deve dar erro (ideal 409)\", function () {\r",
-                    "  pm.expect([400, 409, 500]).to.include(pm.response.code);\r",
-                    "});"
-                  ],
-                  "type": "text/javascript",
-                  "packages": {
-
-                  },
-                  "requests": {
-
-                  }
-                }
-              }
-            ],
-            "id": "2bcbd97f-5b08-4510-be5a-a10bf1417237",
-            "protocolProfileBehavior": {
-              "disableBodyPruning": true
-            },
-            "request": {
-              "auth": {
-                "type": "bearer",
-                "bearer": [
-                  {
-                    "key": "token",
-                    "value": "{{jwt_token}}",
-                    "type": "string"
-                  }
-                ]
-              },
-              "method": "POST",
-              "header": [],
-              "body": {
-                "mode": "raw",
-                "raw": "{\r\n  \"nome\": \"Duplicado\",\r\n  \"email\": \"{{usuario_email}}\",\r\n  \"login\": \"{{usuario_login}}\",\r\n  \"senha\": \"Senha@123\",  \r\n  \"perfilTipo\": \"CLIENTE\"\r\n}",
-                "options": {
-                  "raw": {
-                    "language": "json"
-                  }
-                }
-              },
-              "url": {
-                "raw": "{{baseUrl}}/usuarios",
-                "host": [
-                  "{{baseUrl}}"
-                ],
-                "path": [
-                  "usuarios"
-                ]
-              }
-            },
-            "response": [],
-            "createdAt": "2026-01-20T17:20:25.000Z",
-            "updatedAt": "2026-01-20T17:20:25.000Z",
-            "uid": "36899625-2bcbd97f-5b08-4510-be5a-a10bf1417237"
-          },
-          {
-            "name": "Usuário: Alterar nome",
-            "event": [
-              {
-                "listen": "test",
-                "script": {
-                  "id": "465193b8-0f73-4613-bb69-939606bc6e2e",
-                  "exec": [
-                    "pm.test(\"Status deve ser 200\", function () {\r",
-                    "  pm.expect([200]).to.include(pm.response.code);\r",
-                    "});\r",
-                    "\r",
-                    "const body = pm.response.json();\r",
-                    "\r",
-                    "pm.test(\"Resposta deve ter id\", function () {\r",
-                    "  pm.expect(body).to.have.property(\"id\");\r",
-                    "});\r",
-                    ""
-                  ],
-                  "type": "text/javascript",
-                  "packages": {
-
-                  },
-                  "requests": {
-
-                  }
-                }
-              }
-            ],
-            "id": "a5b6b30a-5342-4bcb-8de7-98fd7fe9bb08",
-            "protocolProfileBehavior": {
-              "disableBodyPruning": true
-            },
-            "request": {
-              "auth": {
-                "type": "bearer",
-                "bearer": [
-                  {
-                    "key": "token",
-                    "value": "{{jwt_token}}",
-                    "type": "string"
-                  }
-                ]
-              },
-              "method": "PUT",
-              "header": [],
-              "body": {
-                "mode": "raw",
-                "raw": "{\r\n  \"nome\": \"Rafael Pinheiro Costa\"\r\n}\r\n",
-                "options": {
-                  "raw": {
-                    "language": "json"
-                  }
-                }
-              },
-              "url": {
-                "raw": "{{baseUrl}}/usuarios/{{usuarioId}}",
-                "host": [
-                  "{{baseUrl}}"
-                ],
-                "path": [
-                  "usuarios",
-                  "{{usuarioId}}"
-                ]
-              }
-            },
-            "response": [],
-            "createdAt": "2026-01-20T17:20:25.000Z",
-            "updatedAt": "2026-01-20T17:20:25.000Z",
-            "uid": "36899625-a5b6b30a-5342-4bcb-8de7-98fd7fe9bb08"
-          },
-          {
-            "name": "Usuário: Alterar senha",
-            "event": [
-              {
-                "listen": "test",
-                "script": {
-                  "id": "fd95c5aa-c275-4b1e-9184-9063f7827a2b",
-                  "exec": [
-                    ""
-                  ],
-                  "type": "text/javascript",
-                  "packages": {
-
-                  },
-                  "requests": {
-
-                  }
-                }
-              }
-            ],
-            "id": "b7dcbe4f-21a7-43ad-b9c3-cc1162c5d7fa",
-            "protocolProfileBehavior": {
-              "disableBodyPruning": true
-            },
-            "request": {
-              "auth": {
-                "type": "bearer",
-                "bearer": [
-                  {
-                    "key": "token",
-                    "value": "{{jwt_token}}",
-                    "type": "string"
-                  }
-                ]
-              },
-              "method": "PUT",
-              "header": [],
-              "body": {
-                "mode": "raw",
-                "raw": "{\r\n  \"senhaAtual\": \"Senha@123\",\r\n  \"novaSenha\": \"NovaSenha@123\"\r\n}\r\n",
-                "options": {
-                  "raw": {
-                    "language": "json"
-                  }
-                }
-              },
-              "url": {
-                "raw": "{{baseUrl}}/usuarios/{{usuarioId}}/senha",
-                "host": [
-                  "{{baseUrl}}"
-                ],
-                "path": [
-                  "usuarios",
-                  "{{usuarioId}}",
-                  "senha"
-                ]
-              }
-            },
-            "response": [],
-            "createdAt": "2026-01-20T17:20:25.000Z",
-            "updatedAt": "2026-01-20T21:57:48.000Z",
-            "uid": "36899625-b7dcbe4f-21a7-43ad-b9c3-cc1162c5d7fa"
-          },
-          {
-            "name": "Usuário: Usuario não encontrado",
-            "event": [
-              {
-                "listen": "test",
-                "script": {
-                  "id": "3e060c47-a420-4442-aac3-2a4cc582ecb0",
-                  "exec": [
-                    "pm.test(\"Status deve ser 200\", function () {\r",
-                    "  pm.expect([200]).to.include(pm.response.code);\r",
-                    "});\r",
-                    "\r",
-                    "const body = pm.response.json();\r",
-                    "\r",
-                    "pm.test(\"Resposta deve ter id\", function () {\r",
-                    "  pm.expect(body).to.have.property(\"id\");\r",
-                    "});\r",
-                    ""
-                  ],
-                  "type": "text/javascript",
-                  "packages": {
-
-                  },
-                  "requests": {
-
-                  }
-                }
-              }
-            ],
-            "id": "d11e151a-4e7d-43c8-b0d1-1d89a94fcae3",
-            "protocolProfileBehavior": {
-              "disableBodyPruning": true
-            },
-            "request": {
-              "auth": {
-                "type": "bearer",
-                "bearer": [
-                  {
-                    "key": "token",
-                    "value": "{{jwt_token}}",
-                    "type": "string"
-                  }
-                ]
-              },
-              "method": "PUT",
-              "header": [],
-              "body": {
-                "mode": "raw",
-                "raw": "{\r\n  \"nome\": \"Rafael Pinheiro Costa\"\r\n}\r\n",
-                "options": {
-                  "raw": {
-                    "language": "json"
-                  }
-                }
-              },
-              "url": {
-                "raw": "{{baseUrl}}/usuarios/00000000-1111-1111-1111-111111111111",
-                "host": [
-                  "{{baseUrl}}"
-                ],
-                "path": [
-                  "usuarios",
-                  "00000000-1111-1111-1111-111111111111"
-                ]
-              }
-            },
-            "response": [],
-            "createdAt": "2026-01-20T17:20:25.000Z",
-            "updatedAt": "2026-01-20T17:20:25.000Z",
-            "uid": "36899625-d11e151a-4e7d-43c8-b0d1-1d89a94fcae3"
-          },
-          {
-            "name": "Usuário: Listar todos ok",
-            "event": [
-              {
-                "listen": "test",
-                "script": {
-                  "id": "3895d3e6-900e-4c27-a57c-75a7b256b179",
-                  "exec": [
-                    "pm.test(\"Status 200\", () =\u003E pm.expect(pm.response.code).to.equal(200));\r",
-                    "\r",
-                    "pm.test(\"Resposta deve ser array\", () =\u003E pm.expect(pm.response.json()).to.be.an(\"array\"));\r",
-                    ""
-                  ],
-                  "type": "text/javascript",
-                  "packages": {
-
-                  },
-                  "requests": {
-
-                  }
-                }
-              }
-            ],
-            "id": "06a59e79-d68b-4ffb-83a0-7b01fd1f44ff",
-            "protocolProfileBehavior": {
-              "disableBodyPruning": true
-            },
-            "request": {
-              "auth": {
-                "type": "bearer",
-                "bearer": [
-                  {
-                    "key": "token",
-                    "value": "{{jwt_token}}",
-                    "type": "string"
-                  }
-                ]
-              },
-              "method": "GET",
-              "header": [],
-              "body": {
-                "mode": "raw",
-                "raw": ""
-              },
-              "url": {
-                "raw": "{{baseUrl}}/usuarios?page=1&size=10",
-                "host": [
-                  "{{baseUrl}}"
-                ],
-                "path": [
-                  "usuarios"
-                ],
-                "query": [
-                  {
-                    "key": "page",
-                    "value": "1"
-                  },
-                  {
-                    "key": "size",
-                    "value": "10"
-                  }
-                ]
-              }
-            },
-            "response": [],
-            "createdAt": "2026-01-20T17:20:25.000Z",
-            "updatedAt": "2026-01-20T17:20:25.000Z",
-            "uid": "36899625-06a59e79-d68b-4ffb-83a0-7b01fd1f44ff"
-          },
-          {
-            "name": "Usuario: Buscar por id ok",
-            "event": [
-              {
-                "listen": "test",
-                "script": {
-                  "id": "a69ab1ee-e58e-45fb-8728-e049a5434638",
-                  "exec": [
-                    "pm.test(\"Status 200\", () =\u003E pm.expect(pm.response.code).to.equal(200));\r",
-                    "const body = pm.response.json();\r",
-                    "\r",
-                    "pm.test(\"ID deve bater\", () =\u003E pm.expect(body.id).to.equal(pm.collectionVariables.get(\"usuario_id\")));\r",
-                    ""
-                  ],
-                  "type": "text/javascript",
-                  "packages": {
-
-                  },
-                  "requests": {
-
-                  }
-                }
-              }
-            ],
-            "id": "f0c355c7-a5ef-4ed4-ad9c-d4fa4066c176",
-            "protocolProfileBehavior": {
-              "disableBodyPruning": true
-            },
-            "request": {
-              "auth": {
-                "type": "bearer",
-                "bearer": [
-                  {
-                    "key": "token",
-                    "value": "{{jwt_token}}",
-                    "type": "string"
-                  }
-                ]
-              },
-              "method": "GET",
-              "header": [],
-              "body": {
-                "mode": "raw",
-                "raw": "",
-                "options": {
-                  "raw": {
-                    "language": "json"
-                  }
-                }
-              },
-              "url": {
-                "raw": "{{baseUrl}}/usuarios/{{usuarioId}}",
-                "host": [
-                  "{{baseUrl}}"
-                ],
-                "path": [
-                  "usuarios",
-                  "{{usuarioId}}"
-                ]
-              }
-            },
-            "response": [],
-            "createdAt": "2026-01-20T17:20:25.000Z",
-            "updatedAt": "2026-01-20T17:20:25.000Z",
-            "uid": "36899625-f0c355c7-a5ef-4ed4-ad9c-d4fa4066c176"
-          },
-          {
-            "name": "Usuario: Buscar por nome ok",
-            "event": [
-              {
-                "listen": "test",
-                "script": {
-                  "id": "34881c44-8239-4e6b-9a3c-bcd456ecef42",
-                  "exec": [
-                    "pm.test(\"Status 200\", () =\u003E pm.expect(pm.response.code).to.equal(200));\r",
-                    "const body = pm.response.json();\r",
-                    "\r",
-                    "pm.test(\"Nome deve bater\", () =\u003E pm.expect(body.nome).to.equal(pm.collectionVariables.get(\"usuario_nome\")));\r",
-                    ""
-                  ],
-                  "type": "text/javascript",
-                  "packages": {
-
-                  },
-                  "requests": {
-
-                  }
-                }
-              }
-            ],
-            "id": "798167de-5208-4071-9de0-06c9902b43e5",
-            "protocolProfileBehavior": {
-              "disableBodyPruning": true
-            },
-            "request": {
-              "auth": {
-                "type": "bearer",
-                "bearer": [
-                  {
-                    "key": "token",
-                    "value": "{{jwt_token}}",
-                    "type": "string"
-                  }
-                ]
-              },
-              "method": "GET",
-              "header": [],
-              "body": {
-                "mode": "raw",
-                "raw": "",
-                "options": {
-                  "raw": {
-                    "language": "json"
-                  }
-                }
-              },
-              "url": {
-                "raw": "{{baseUrl}}/usuarios/busca?nome={{usuario_nome}}&page=1&size=10",
-                "host": [
-                  "{{baseUrl}}"
-                ],
-                "path": [
-                  "usuarios",
-                  "busca"
-                ],
-                "query": [
-                  {
-                    "key": "nome",
-                    "value": "{{usuario_nome}}",
-                    "type": "text"
-                  },
-                  {
-                    "key": "page",
-                    "value": "1",
-                    "type": "text"
-                  },
-                  {
-                    "key": "size",
-                    "value": "10",
-                    "type": "text"
-                  }
-                ]
-              }
-            },
-            "response": [],
-            "createdAt": "2026-01-20T17:20:25.000Z",
-            "updatedAt": "2026-01-20T17:20:25.000Z",
-            "uid": "36899625-798167de-5208-4071-9de0-06c9902b43e5"
-          },
-          {
-            "name": "Usuário: Exclusão ok",
-            "event": [
-              {
-                "listen": "test",
-                "script": {
-                  "id": "0efd2251-b999-461e-a68a-bc7e70dc8ee1",
-                  "exec": [
-                    "pm.test(\"Status deve ser 204 ou 200\", function () {\r",
-                    "  pm.expect([204, 200]).to.include(pm.response.code);\r",
-                    "});\r",
-                    ""
-                  ],
-                  "type": "text/javascript",
-                  "packages": {
-
-                  },
-                  "requests": {
-
-                  }
-                }
-              }
-            ],
-            "id": "240b3cd8-b6c9-4466-8d86-bba0b896dcd6",
-            "protocolProfileBehavior": {
-              "disableBodyPruning": true
-            },
-            "request": {
-              "auth": {
-                "type": "bearer",
-                "bearer": [
-                  {
-                    "key": "token",
-                    "value": "{{jwt_token}}",
-                    "type": "string"
-                  }
-                ]
-              },
-              "method": "DELETE",
-              "header": [],
-              "body": {
-                "mode": "raw",
-                "raw": "",
-                "options": {
-                  "raw": {
-                    "language": "json"
-                  }
-                }
-              },
-              "url": {
-                "raw": "{{baseUrl}}/usuarios/{{usuarioId}}",
-                "host": [
-                  "{{baseUrl}}"
-                ],
-                "path": [
-                  "usuarios",
-                  "{{usuarioId}}"
-                ]
-              }
-            },
-            "response": [],
-            "createdAt": "2026-01-20T17:20:25.000Z",
-            "updatedAt": "2026-01-20T17:20:25.000Z",
-            "uid": "36899625-240b3cd8-b6c9-4466-8d86-bba0b896dcd6"
-          },
-          {
-            "name": "Usuário: Usuário não encontrado",
-            "event": [
-              {
-                "listen": "test",
-                "script": {
-                  "id": "67181fb1-5a88-431c-809c-91477085e804",
-                  "exec": [
-                    "pm.test(\"Status deve ser 404\", function () {\r",
-                    "  pm.expect([404]).to.include(pm.response.code);\r",
-                    "});\r",
-                    ""
-                  ],
-                  "type": "text/javascript",
-                  "packages": {
-
-                  },
-                  "requests": {
-
-                  }
-                }
-              }
-            ],
-            "id": "3b19ae15-f5ca-453e-8d91-14f73f1ce5ea",
-            "protocolProfileBehavior": {
-              "disableBodyPruning": true
-            },
-            "request": {
-              "auth": {
-                "type": "bearer",
-                "bearer": [
-                  {
-                    "key": "token",
-                    "value": "{{jwt_token}}",
-                    "type": "string"
-                  }
-                ]
-              },
-              "method": "DELETE",
-              "header": [],
-              "body": {
-                "mode": "raw",
-                "raw": "",
-                "options": {
-                  "raw": {
-                    "language": "json"
-                  }
-                }
-              },
-              "url": {
-                "raw": "{{baseUrl}}/usuarios/{{usuarioId}}",
-                "host": [
-                  "{{baseUrl}}"
-                ],
-                "path": [
-                  "usuarios",
-                  "{{usuarioId}}"
-                ]
-              }
-            },
-            "response": [],
-            "createdAt": "2026-01-20T17:20:25.000Z",
-            "updatedAt": "2026-01-20T17:20:25.000Z",
-            "uid": "36899625-3b19ae15-f5ca-453e-8d91-14f73f1ce5ea"
-          }
-        ],
-        "id": "8b45e5c3-f639-4771-8b98-15778dbfea78",
-        "createdAt": "2026-01-20T17:20:25.000Z",
-        "updatedAt": "2026-01-20T17:20:25.000Z",
-        "uid": "36899625-8b45e5c3-f639-4771-8b98-15778dbfea78"
-      },
-      {
-        "name": "Auth",
-        "item": [
-          {
-            "name": "Auth/Login: Acesso ok",
-            "event": [
-              {
-                "listen": "test",
-                "script": {
-                  "id": "df7e062b-f11b-4954-add1-f0a096d23fa8",
-                  "exec": [
-                    "pm.test(\"Login retornou 200\", function () {\r",
-                    "  pm.response.to.have.status(200);\r",
-                    "});\r",
-                    "\r",
-                    "const json = pm.response.json();\r",
-                    "\r",
-                    "// Validação simples do payload\r",
-                    "pm.test(\"Resposta contém token\", function () {\r",
-                    "  pm.expect(json).to.have.property(\"token\");\r",
-                    "  pm.expect(json.token).to.be.a(\"string\");\r",
-                    "  pm.expect(json.token.length).to.be.greaterThan(20);\r",
-                    "});\r",
-                    "\r",
-                    "// Salva token em variável de coleção\r",
-                    "pm.collectionVariables.set(\"jwt_token\", json.token);\r",
-                    "\r",
-                    "console.log(\"Token salvo na coleção em jwt_token\");\r",
-                    ""
-                  ],
-                  "type": "text/javascript",
-                  "packages": {
-
-                  },
-                  "requests": {
-
-                  }
-                }
-              }
-            ],
-            "id": "edfb2232-c070-484c-8a03-90b15463ac31",
-            "protocolProfileBehavior": {
-              "disableBodyPruning": true
-            },
-            "request": {
-              "auth": {
-                "type": "noauth"
-              },
-              "method": "POST",
-              "header": [],
-              "body": {
-                "mode": "raw",
-                "raw": "{\r\n  \"login\": \"dono\",\r\n  \"senha\": \"Senha@123\"\r\n}",
-                "options": {
-                  "raw": {
-                    "language": "json"
-                  }
-                }
-              },
-              "url": {
-                "raw": "{{baseUrl}}/auth/login",
-                "host": [
-                  "{{baseUrl}}"
-                ],
-                "path": [
-                  "auth",
-                  "login"
-                ]
-              }
-            },
-            "response": [],
-            "createdAt": "2026-01-20T17:20:25.000Z",
-            "updatedAt": "2026-01-20T17:20:25.000Z",
-            "uid": "36899625-edfb2232-c070-484c-8a03-90b15463ac31"
-          },
-          {
-            "name": "Auth/Login: Acesso com senha errada",
-            "event": [
-              {
-                "listen": "test",
-                "script": {
-                  "id": "e847ab1f-b496-4c6e-bd45-3d95a093a4d0",
-                  "exec": [
-                    "pm.test(\"Login retornou 200\", function () {\r",
-                    "  pm.response.to.have.status(200);\r",
-                    "});\r",
-                    "\r",
-                    "const json = pm.response.json();\r",
-                    "\r",
-                    "// Validação simples do payload\r",
-                    "pm.test(\"Resposta contém token\", function () {\r",
-                    "  pm.expect(json).to.have.property(\"token\");\r",
-                    "  pm.expect(json.token).to.be.a(\"string\");\r",
-                    "  pm.expect(json.token.length).to.be.greaterThan(20);\r",
-                    "});\r",
-                    "\r",
-                    "// Salva token em variável de coleção\r",
-                    "pm.collectionVariables.set(\"jwt_token\", json.token);\r",
-                    "\r",
-                    "console.log(\"Token salvo na coleção em jwt_token\");\r",
-                    ""
-                  ],
-                  "type": "text/javascript",
-                  "packages": {
-
-                  },
-                  "requests": {
-
-                  }
-                }
-              }
-            ],
-            "id": "7d5d549a-674e-4f4b-8335-360580acba2c",
-            "protocolProfileBehavior": {
-              "disableBodyPruning": true
-            },
-            "request": {
-              "auth": {
-                "type": "noauth"
-              },
-              "method": "POST",
-              "header": [],
-              "body": {
-                "mode": "raw",
-                "raw": "{\r\n  \"login\": \"maria\",\r\n  \"senha\": \"SenhaErrada\"\r\n}",
-                "options": {
-                  "raw": {
-                    "language": "json"
-                  }
-                }
-              },
-              "url": {
-                "raw": "{{baseUrl}}/auth/login",
-                "host": [
-                  "{{baseUrl}}"
-                ],
-                "path": [
-                  "auth",
-                  "login"
-                ]
-              }
-            },
-            "response": [],
-            "createdAt": "2026-01-20T17:20:25.000Z",
-            "updatedAt": "2026-01-20T17:20:25.000Z",
-            "uid": "36899625-7d5d549a-674e-4f4b-8335-360580acba2c"
-          },
-          {
-            "name": "Auth/Login: Acesso com login errado",
-            "event": [
-              {
-                "listen": "test",
-                "script": {
-                  "id": "e7421cf4-ddca-44c6-8831-4bc3d12f91ab",
-                  "exec": [
-                    "pm.test(\"Login retornou 200\", function () {\r",
-                    "  pm.response.to.have.status(200);\r",
-                    "});\r",
-                    "\r",
-                    "const json = pm.response.json();\r",
-                    "\r",
-                    "// Validação simples do payload\r",
-                    "pm.test(\"Resposta contém token\", function () {\r",
-                    "  pm.expect(json).to.have.property(\"token\");\r",
-                    "  pm.expect(json.token).to.be.a(\"string\");\r",
-                    "  pm.expect(json.token.length).to.be.greaterThan(20);\r",
-                    "});\r",
-                    "\r",
-                    "// Salva token em variável de coleção\r",
-                    "pm.collectionVariables.set(\"jwt_token\", json.token);\r",
-                    "\r",
-                    "console.log(\"Token salvo na coleção em jwt_token\");\r",
-                    ""
-                  ],
-                  "type": "text/javascript",
-                  "packages": {
-
-                  },
-                  "requests": {
-
-                  }
-                }
-              }
-            ],
-            "id": "e0886032-6534-43b2-b3eb-33f1d5facab4",
-            "protocolProfileBehavior": {
-              "disableBodyPruning": true
-            },
-            "request": {
-              "auth": {
-                "type": "noauth"
-              },
-              "method": "POST",
-              "header": [],
-              "body": {
-                "mode": "raw",
-                "raw": "{\r\n  \"login\": \"NomeErrado\",\r\n  \"senha\": \"Senha@123\"\r\n}",
-                "options": {
-                  "raw": {
-                    "language": "json"
-                  }
-                }
-              },
-              "url": {
-                "raw": "{{baseUrl}}/auth/login",
-                "host": [
-                  "{{baseUrl}}"
-                ],
-                "path": [
-                  "auth",
-                  "login"
-                ]
-              }
-            },
-            "response": [],
-            "createdAt": "2026-01-20T17:20:25.000Z",
-            "updatedAt": "2026-01-20T17:20:25.000Z",
-            "uid": "36899625-e0886032-6534-43b2-b3eb-33f1d5facab4"
-          }
-        ],
-        "id": "3bb809a0-f83f-48b9-80cb-01e602150fce",
-        "createdAt": "2026-01-20T17:20:25.000Z",
-        "updatedAt": "2026-01-20T17:20:25.000Z",
-        "uid": "36899625-3bb809a0-f83f-48b9-80cb-01e602150fce"
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "pm.test('Response time < 5000ms', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+          "pm.test('Content-Type presente', function () {",
+          "  const ct = pm.response.headers.get('Content-Type') || '';",
+          "  pm.expect(ct).to.not.eql('');",
+          "});"
+        ]
       }
-    ],
-    "event": [
-      {
-        "listen": "prerequest",
-        "script": {
-          "id": "6d901943-e148-4309-a3ff-9d20c7f1abb8",
-          "type": "text/javascript",
-          "packages": {
-
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080/api/v1"
+    },
+    {
+      "key": "seedOwnerLogin",
+      "value": "dono"
+    },
+    {
+      "key": "seedOwnerPassword",
+      "value": "Senha@123"
+    },
+    {
+      "key": "seedClienteLogin",
+      "value": "joao"
+    },
+    {
+      "key": "seedClientePassword",
+      "value": "Senha@123"
+    }
+  ],
+  "item": [
+    {
+      "name": "01 - Auth e Segurança",
+      "item": [
+        {
+          "name": "Login seed dono - sucesso",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"login\": \"{{seedOwnerLogin}}\",\n  \"senha\": \"{{seedOwnerPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
           },
-          "requests": {
-
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', function(){ pm.response.to.have.status(200); });",
+                  "const json = pm.response.json();",
+                  "pm.expect(json.token).to.be.a('string').and.not.empty;",
+                  "pm.expect(json.tokenType).to.eql('Bearer');",
+                  "pm.expect(json.tipoUsuarioId).to.exist;",
+                  "pm.expect(json.login).to.eql(pm.collectionVariables.get('seedOwnerLogin'));",
+                  "pm.expect(json.perfilTipo).to.eql('DONO_RESTAURANTE');",
+                  "pm.expect(json.role).to.eql('ROLE_DONO_RESTAURANTE');",
+                  "pm.collectionVariables.set('jwt_token', json.token);",
+                  "pm.collectionVariables.set('ownerUserId', json.usuarioId);",
+                  "pm.collectionVariables.set('ownerTipoUsuarioId', String(json.tipoUsuarioId));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Auth me - sucesso",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/me",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "me"
+              ]
+            }
           },
-          "exec": [
-            ""
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', function(){ pm.response.to.have.status(200); });",
+                  "const json = pm.response.json();",
+                  "pm.expect(json.usuarioId).to.eql(pm.collectionVariables.get('ownerUserId'));",
+                  "pm.expect(String(json.tipoUsuarioId)).to.eql(pm.collectionVariables.get('ownerTipoUsuarioId'));",
+                  "pm.expect(json.login).to.eql(pm.collectionVariables.get('seedOwnerLogin'));",
+                  "pm.expect(json.perfilTipo).to.eql('DONO_RESTAURANTE');",
+                  "pm.expect(json.role).to.eql('ROLE_DONO_RESTAURANTE');"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login inválido - credenciais erradas",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"login\": \"dono\",\n  \"senha\": \"SenhaErrada@123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 401', function(){ pm.response.to.have.status(401); });",
+                  "const json = pm.response.json();",
+                  "pm.expect(json.title).to.eql('Credenciais inválidas');"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login inválido - validação",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"login\": \"\",\n  \"senha\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 400', function(){ pm.response.to.have.status(400); });",
+                  "const json = pm.response.json();",
+                  "pm.expect(json.title).to.eql('Erro de validação');",
+                  "pm.expect(json.errors.login).to.exist;",
+                  "pm.expect(json.errors.senha).to.exist;"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Auth me sem token - 401",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/me",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "me"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 401', function(){ pm.response.to.have.status(401); });",
+                  "const json = pm.response.json();",
+                  "pm.expect(json.title).to.eql('Não autenticado');",
+                  "pm.expect(json.detail).to.eql('É necessário estar autenticado para acessar este recurso.');"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Rota protegida sem token - 401",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/usuarios/22222222-2222-2222-2222-222222222222",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "usuarios",
+                "22222222-2222-2222-2222-222222222222"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 401', function(){ pm.response.to.have.status(401); });",
+                  "const json = pm.response.json();",
+                  "pm.expect(json.title).to.eql('Não autenticado');",
+                  "pm.expect(json.detail).to.eql('É necessário estar autenticado para acessar este recurso.');"
+                ]
+              }
+            }
           ]
         }
-      },
-      {
-        "listen": "test",
-        "script": {
-          "id": "69af2fa6-1149-41b4-93a4-773d22e82c99",
-          "type": "text/javascript",
-          "packages": {
-
+      ]
+    },
+    {
+      "name": "02 - Tipos de Usuário",
+      "item": [
+        {
+          "name": "Listar tipos seed - sucesso",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/tipos-usuario",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "tipos-usuario"
+              ]
+            }
           },
-          "requests": {
-
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', function(){ pm.response.to.have.status(200); });",
+                  "const arr = pm.response.json();",
+                  "pm.expect(arr).to.be.an('array');",
+                  "pm.expect(arr.length).to.be.greaterThan(0);",
+                  "const cliente = arr.find(x => x.nome === 'CLIENTE');",
+                  "const dono = arr.find(x => x.nome === 'DONO_RESTAURANTE');",
+                  "pm.expect(cliente).to.exist;",
+                  "pm.expect(dono).to.exist;",
+                  "pm.collectionVariables.set('tipoClienteId', String(cliente.id));",
+                  "pm.collectionVariables.set('tipoDonoId', String(dono.id));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Listar tipos sem token - 401",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/tipos-usuario",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "tipos-usuario"
+              ]
+            }
           },
-          "exec": [
-            ""
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 401', function(){ pm.response.to.have.status(401); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Cadastrar tipo usuário - sucesso",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/tipos-usuario",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "tipos-usuario"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"{{createdTipoUsuarioNome}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 201', function(){ pm.response.to.have.status(201); });",
+                  "const json = pm.response.json();",
+                  "pm.expect(json.nome).to.eql(pm.collectionVariables.get('createdTipoUsuarioNome'));",
+                  "pm.collectionVariables.set('createdTipoUsuarioId', String(json.id));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Cadastrar tipo usuário duplicado - conflito",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/tipos-usuario",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "tipos-usuario"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"{{createdTipoUsuarioNome}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 409', function(){ pm.response.to.have.status(409); });",
+                  "const json = pm.response.json();",
+                  "pm.expect(json.title).to.eql('Conflito de negócio');",
+                  "pm.expect(json.detail).to.include('tipo');"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Cadastrar tipo usuário inválido - validação",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/tipos-usuario",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "tipos-usuario"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 400', function(){ pm.response.to.have.status(400); });",
+                  "const json = pm.response.json();",
+                  "pm.expect(json.title).to.eql('Erro de validação');",
+                  "pm.expect(json.errors.nome).to.exist;"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Buscar tipo usuário por id - sucesso",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/tipos-usuario/{{createdTipoUsuarioId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "tipos-usuario",
+                "{{createdTipoUsuarioId}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', function(){ pm.response.to.have.status(200); });",
+                  "const json = pm.response.json();",
+                  "pm.expect(String(json.id)).to.eql(pm.collectionVariables.get('createdTipoUsuarioId'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Buscar tipo usuário inexistente - 404",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/tipos-usuario/999999",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "tipos-usuario",
+                "999999"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 404', function(){ pm.response.to.have.status(404); });",
+                  "const json = pm.response.json();",
+                  "pm.expect(json.title).to.eql('Recurso não encontrado');",
+                  "pm.expect(json.detail).to.eql('Tipo de usuário não encontrado');"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Atualizar tipo usuário - sucesso",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/tipos-usuario/{{createdTipoUsuarioId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "tipos-usuario",
+                "{{createdTipoUsuarioId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"{{updatedTipoUsuarioNome}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', function(){ pm.response.to.have.status(200); });",
+                  "const json = pm.response.json();",
+                  "pm.expect(json.nome).to.eql(pm.collectionVariables.get('updatedTipoUsuarioNome'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Atualizar tipo usuário inexistente - 404",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/tipos-usuario/999999",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "tipos-usuario",
+                "999999"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"TIPO_INEXISTENTE_ALTERADO\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 404', function(){ pm.response.to.have.status(404); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Atualizar tipo usuário para nome duplicado - conflito",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/tipos-usuario/{{createdTipoUsuarioId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "tipos-usuario",
+                "{{createdTipoUsuarioId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"CLIENTE\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 409', function(){ pm.response.to.have.status(409); });",
+                  "const json = pm.response.json();",
+                  "pm.expect(json.detail).to.include('tipo');"
+                ]
+              }
+            }
           ]
         }
-      }
-    ],
-    "variable": [
-      {
-        "key": "usuarioId",
-        "value": ""
-      },
-      {
-        "key": "jwt_token",
-        "value": ""
-      },
-      {
-        "key": "baseUrl",
-        "value": ""
-      },
-      {
-        "key": "usuario_login",
-        "value": ""
-      },
-      {
-        "key": "usuario_email",
-        "value": ""
-      },
-      {
-        "key": "usuario_nome",
-        "value": "",
-        "type": "default"
-      }
-    ]
-  }
+      ]
+    },
+    {
+      "name": "03 - Usuários",
+      "item": [
+        {
+          "name": "Cadastrar usuário cliente - sucesso",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/usuarios",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "usuarios"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"{{createdUserName}}\",\n  \"email\": \"{{createdUserEmail}}\",\n  \"login\": \"{{createdUserLogin}}\",\n  \"senha\": \"{{createdUserPassword}}\",\n  \"tipoUsuarioId\": {{tipoClienteId}},\n  \"endereco\": {\n    \"rua\": \"Rua do Cliente\",\n    \"numero\": \"10\",\n    \"complemento\": \"Casa\",\n    \"bairro\": \"Centro\",\n    \"cidade\": \"São Paulo\",\n    \"estado\": \"SP\",\n    \"cep\": \"01010-100\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 201', function(){ pm.response.to.have.status(201); });",
+                  "const json = pm.response.json();",
+                  "pm.expect(json.email).to.eql(pm.collectionVariables.get('createdUserEmail'));",
+                  "pm.expect(json.login).to.eql(pm.collectionVariables.get('createdUserLogin'));",
+                  "pm.expect(String(json.tipoUsuarioId)).to.eql(pm.collectionVariables.get('tipoClienteId'));",
+                  "pm.expect(json.perfilTipo).to.eql('CLIENTE');",
+                  "pm.collectionVariables.set('createdUserId', json.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Cadastrar usuário dono - sucesso",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/usuarios",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "usuarios"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"{{createdOwnerName}}\",\n  \"email\": \"{{createdOwnerEmail}}\",\n  \"login\": \"{{createdOwnerLogin}}\",\n  \"senha\": \"{{createdUserPassword}}\",\n  \"tipoUsuarioId\": {{tipoDonoId}},\n  \"endereco\": {\n    \"rua\": \"Rua do Dono\",\n    \"numero\": \"20\",\n    \"complemento\": \"Loja\",\n    \"bairro\": \"Bela Vista\",\n    \"cidade\": \"São Paulo\",\n    \"estado\": \"SP\",\n    \"cep\": \"01310-000\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 201', function(){ pm.response.to.have.status(201); });",
+                  "const json = pm.response.json();",
+                  "pm.collectionVariables.set('createdOwnerId', json.id);",
+                  "pm.expect(String(json.tipoUsuarioId)).to.eql(pm.collectionVariables.get('tipoDonoId'));",
+                  "pm.expect(json.perfilTipo).to.eql('DONO_RESTAURANTE');"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Cadastrar usuário sem token - 401",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/usuarios",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "usuarios"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Usuario Sem Token\",\n  \"email\": \"usuario.sem.token.{{timestamp}}@email.com\",\n  \"login\": \"usuario_sem_token_{{timestamp}}\",\n  \"senha\": \"Senha@123\",\n  \"tipoUsuarioId\": {{tipoClienteId}},\n  \"endereco\": {\n    \"rua\": \"Rua X\",\n    \"numero\": \"1\",\n    \"complemento\": \"\",\n    \"bairro\": \"Centro\",\n    \"cidade\": \"São Paulo\",\n    \"estado\": \"SP\",\n    \"cep\": \"01000-000\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 401', function(){ pm.response.to.have.status(401); });",
+                  "const json = pm.response.json();",
+                  "pm.expect(json.title).to.eql('Não autenticado');"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Cadastrar usuário email duplicado - conflito",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/usuarios",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "usuarios"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Duplicado\",\n  \"email\": \"{{createdUserEmail}}\",\n  \"login\": \"dup_login_{{timestamp}}\",\n  \"senha\": \"{{createdUserPassword}}\",\n  \"tipoUsuarioId\": {{tipoClienteId}},\n  \"endereco\": {\n    \"rua\": \"Rua X\",\n    \"numero\": \"1\",\n    \"complemento\": \"\",\n    \"bairro\": \"Centro\",\n    \"cidade\": \"SP\",\n    \"estado\": \"SP\",\n    \"cep\": \"00000-000\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 409', function(){ pm.response.to.have.status(409); });",
+                  "const json = pm.response.json();",
+                  "pm.expect(json.detail).to.include('email');"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Cadastrar usuário login duplicado - conflito",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/usuarios",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "usuarios"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Duplicado Login\",\n  \"email\": \"outro.{{timestamp}}@email.com\",\n  \"login\": \"{{createdUserLogin}}\",\n  \"senha\": \"{{createdUserPassword}}\",\n  \"tipoUsuarioId\": {{tipoClienteId}},\n  \"endereco\": {\n    \"rua\": \"Rua X\",\n    \"numero\": \"1\",\n    \"complemento\": \"\",\n    \"bairro\": \"Centro\",\n    \"cidade\": \"SP\",\n    \"estado\": \"SP\",\n    \"cep\": \"00000-000\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 409', function(){ pm.response.to.have.status(409); });",
+                  "const json = pm.response.json();",
+                  "pm.expect(json.detail).to.include('login');"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Cadastrar usuário inválido - validação",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/usuarios",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "usuarios"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"\",\n  \"email\": \"email-invalido\",\n  \"login\": \"\",\n  \"senha\": \"\",\n  \"tipoUsuarioId\": null,\n  \"endereco\": {\n    \"rua\": \"\",\n    \"numero\": \"\",\n    \"complemento\": \"\",\n    \"bairro\": \"\",\n    \"cidade\": \"\",\n    \"estado\": \"S\",\n    \"cep\": \"\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 400', function(){ pm.response.to.have.status(400); });",
+                  "const json = pm.response.json();",
+                  "pm.expect(json.title).to.eql('Erro de validação');",
+                  "pm.expect(json.errors.nome).to.exist;",
+                  "pm.expect(json.errors.email).to.exist;",
+                  "pm.expect(json.errors.login).to.exist;",
+                  "pm.expect(json.errors.senha).to.exist;",
+                  "pm.expect(json.errors.tipoUsuarioId).to.exist;"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Buscar usuário seed cliente por id - sucesso",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/usuarios/22222222-2222-2222-2222-222222222222",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "usuarios",
+                "22222222-2222-2222-2222-222222222222"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', function(){ pm.response.to.have.status(200); });",
+                  "const json = pm.response.json();",
+                  "pm.expect(json.login).to.eql('joao');",
+                  "pm.expect(String(json.tipoUsuarioId)).to.eql(pm.collectionVariables.get('tipoClienteId'));",
+                  "pm.expect(json.perfilTipo).to.eql('CLIENTE');"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Buscar usuário criado por id - sucesso",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/usuarios/{{createdUserId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "usuarios",
+                "{{createdUserId}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', function(){ pm.response.to.have.status(200); });",
+                  "const json = pm.response.json();",
+                  "pm.expect(json.id).to.eql(pm.collectionVariables.get('createdUserId'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Buscar usuário inexistente - 404",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/usuarios/33333333-3333-3333-3333-333333333333",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "usuarios",
+                "33333333-3333-3333-3333-333333333333"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 404', function(){ pm.response.to.have.status(404); });",
+                  "const json = pm.response.json();",
+                  "pm.expect(json.detail).to.eql('Usuário não encontrado');"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Listar usuários - sucesso",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/usuarios",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "usuarios"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', function(){ pm.response.to.have.status(200); });",
+                  "const arr = pm.response.json();",
+                  "pm.expect(arr).to.be.an('array');",
+                  "pm.expect(arr.length).to.be.greaterThan(0);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Buscar usuários por nome - sucesso",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/usuarios/busca?nome={{createdUserName}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "usuarios",
+                "busca"
+              ],
+              "query": [
+                {
+                  "key": "nome",
+                  "value": "{{createdUserName}}"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', function(){ pm.response.to.have.status(200); });",
+                  "const arr = pm.response.json();",
+                  "pm.expect(arr).to.be.an('array');",
+                  "pm.expect(arr.some(u => u.id === pm.collectionVariables.get('createdUserId'))).to.eql(true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Atualizar próprio usuário - sucesso",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"login\": \"{{createdUserLogin}}\",\n  \"senha\": \"{{createdUserPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', function(){ pm.response.to.have.status(200); });",
+                  "const json = pm.response.json();",
+                  "pm.collectionVariables.set('jwt_token', json.token);",
+                  "pm.collectionVariables.set('clientTokenUserId', json.usuarioId);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Atualizar próprio usuário - sucesso",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/usuarios/{{createdUserId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "usuarios",
+                "{{createdUserId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"{{createdUserName}} Atualizado\",\n  \"email\": \"{{createdUserEmail}}\",\n  \"login\": \"{{createdUserLogin}}\",\n  \"tipoUsuarioId\": {{tipoClienteId}},\n  \"endereco\": {\n    \"rua\": \"Rua Atualizada\",\n    \"numero\": \"200\",\n    \"complemento\": \"Ap 2\",\n    \"bairro\": \"Centro\",\n    \"cidade\": \"São Paulo\",\n    \"estado\": \"SP\",\n    \"cep\": \"01020-200\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', function(){ pm.response.to.have.status(200); });",
+                  "const json = pm.response.json();",
+                  "pm.expect(json.nome).to.include('Atualizado');",
+                  "pm.expect(json.endereco.rua).to.eql('Rua Atualizada');"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Cliente tenta atualizar outro usuário - 403",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/usuarios/{{createdOwnerId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "usuarios",
+                "{{createdOwnerId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"X\",\n  \"email\": \"{{createdOwnerEmail}}\",\n  \"login\": \"{{createdOwnerLogin}}\",\n  \"tipoUsuarioId\": {{tipoDonoId}},\n  \"endereco\": {\n    \"rua\": \"Rua Y\",\n    \"numero\": \"1\",\n    \"complemento\": \"\",\n    \"bairro\": \"Centro\",\n    \"cidade\": \"São Paulo\",\n    \"estado\": \"SP\",\n    \"cep\": \"01000-000\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 403', function(){ pm.response.to.have.status(403); });",
+                  "const json = pm.response.json();",
+                  "pm.expect(json.title).to.eql('Acesso negado');"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Cliente altera a própria senha - sucesso",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/usuarios/{{createdUserId}}/senha",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "usuarios",
+                "{{createdUserId}}",
+                "senha"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"senhaAtual\": \"{{createdUserPassword}}\",\n  \"novaSenha\": \"{{createdUserNewPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', function(){ pm.response.to.have.status(200); });",
+                  "pm.collectionVariables.set('createdUserPassword', pm.collectionVariables.get('createdUserNewPassword'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Cliente altera senha com senha atual errada - 400",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/usuarios/{{createdUserId}}/senha",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "usuarios",
+                "{{createdUserId}}",
+                "senha"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"senhaAtual\": \"SenhaErrada@123\",\n  \"novaSenha\": \"OutraSenha@123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 400', function(){ pm.response.to.have.status(400); });",
+                  "const json = pm.response.json();",
+                  "pm.expect(json.detail).to.include('Senha atual inválida');"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Cliente tenta alterar senha de outro - 403",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/usuarios/{{createdOwnerId}}/senha",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "usuarios",
+                "{{createdOwnerId}}",
+                "senha"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"senhaAtual\": \"{{createdUserPassword}}\",\n  \"novaSenha\": \"OutraSenha@123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 403', function(){ pm.response.to.have.status(403); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login com nova senha do cliente - sucesso",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"login\": \"{{createdUserLogin}}\",\n  \"senha\": \"{{createdUserPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', function(){ pm.response.to.have.status(200); });",
+                  "const json = pm.response.json();",
+                  "pm.expect(json.usuarioId).to.eql(pm.collectionVariables.get('createdUserId'));",
+                  "pm.expect(String(json.tipoUsuarioId)).to.eql(pm.collectionVariables.get('tipoClienteId'));",
+                  "pm.collectionVariables.set('jwt_token', json.token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Salvar endereço do usuário criado - sucesso",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/usuarios/{{createdUserId}}/endereco",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "usuarios",
+                "{{createdUserId}}",
+                "endereco"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rua\": \"Rua Novo Endereço\",\n  \"numero\": \"321\",\n  \"complemento\": \"Casa 2\",\n  \"bairro\": \"Moema\",\n  \"cidade\": \"São Paulo\",\n  \"estado\": \"SP\",\n  \"cep\": \"04000-000\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', function(){ pm.response.to.have.status(200); });",
+                  "const json = pm.response.json();",
+                  "pm.expect(json.endereco.rua).to.eql('Rua Novo Endereço');"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login seed dono novamente - restaurar contexto",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"login\": \"{{seedOwnerLogin}}\",\n  \"senha\": \"{{seedOwnerPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', function(){ pm.response.to.have.status(200); });",
+                  "const json = pm.response.json();",
+                  "pm.collectionVariables.set('jwt_token', json.token);",
+                  "pm.collectionVariables.set('ownerUserId', json.usuarioId);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Atualizar usuário com email de outro - conflito",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/usuarios/{{createdUserId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "usuarios",
+                "{{createdUserId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"{{createdUserName}} Atualizado\",\n  \"email\": \"{{createdOwnerEmail}}\",\n  \"login\": \"{{createdUserLogin}}\",\n  \"tipoUsuarioId\": {{tipoClienteId}},\n  \"endereco\": {\n    \"rua\": \"Rua Atualizada\",\n    \"numero\": \"200\",\n    \"complemento\": \"Ap 2\",\n    \"bairro\": \"Centro\",\n    \"cidade\": \"São Paulo\",\n    \"estado\": \"SP\",\n    \"cep\": \"01020-200\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 409', function(){ pm.response.to.have.status(409); });",
+                  "const json = pm.response.json();",
+                  "pm.expect(json.detail).to.include('email');"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "04 - Restaurantes",
+      "item": [
+        {
+          "name": "Cadastrar restaurante - sucesso",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/restaurantes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "restaurantes"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"{{createdRestaurantName}}\",\n  \"endereco\": {\n    \"rua\": \"Rua do Restaurante\",\n    \"numero\": \"50\",\n    \"complemento\": \"Loja 2\",\n    \"bairro\": \"Centro\",\n    \"cidade\": \"São Paulo\",\n    \"estado\": \"SP\",\n    \"cep\": \"01000-000\"\n  },\n  \"tipoCozinha\": \"ITALIANA\",\n  \"horarioFuncionamento\": \"SEG-SEX 11:00-22:00\",\n  \"donoId\": \"{{createdOwnerId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 201', function(){ pm.response.to.have.status(201); });",
+                  "const json = pm.response.json();",
+                  "pm.collectionVariables.set('createdRestaurantId', String(json.id));",
+                  "pm.expect(json.donoId).to.eql(pm.collectionVariables.get('createdOwnerId'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Cadastrar restaurante com dono cliente - 403",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/restaurantes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "restaurantes"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Restaurante Inválido {{timestamp}}\",\n  \"endereco\": {\n    \"rua\": \"Rua X\",\n    \"numero\": \"1\",\n    \"complemento\": \"\",\n    \"bairro\": \"Centro\",\n    \"cidade\": \"São Paulo\",\n    \"estado\": \"SP\",\n    \"cep\": \"01000-000\"\n  },\n  \"tipoCozinha\": \"CASEIRA\",\n  \"horarioFuncionamento\": \"TODOS 10:00-20:00\",\n  \"donoId\": \"{{createdUserId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 403', function(){ pm.response.to.have.status(403); });",
+                  "const json = pm.response.json();",
+                  "pm.expect(json.detail).to.eql('O usuário informado não possui perfil de dono de restaurante');"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Cadastrar restaurante com dono inexistente - 404",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/restaurantes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "restaurantes"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Restaurante Sem Dono {{timestamp}}\",\n  \"endereco\": {\n    \"rua\": \"Rua X\",\n    \"numero\": \"1\",\n    \"complemento\": \"\",\n    \"bairro\": \"Centro\",\n    \"cidade\": \"São Paulo\",\n    \"estado\": \"SP\",\n    \"cep\": \"01000-000\"\n  },\n  \"tipoCozinha\": \"CASEIRA\",\n  \"horarioFuncionamento\": \"TODOS 10:00-20:00\",\n  \"donoId\": \"33333333-3333-3333-3333-333333333333\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 404', function(){ pm.response.to.have.status(404); });",
+                  "const json = pm.response.json();",
+                  "pm.expect(json.detail).to.eql('Usuário não encontrado');"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Buscar restaurante por id - sucesso",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/restaurantes/{{createdRestaurantId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "restaurantes",
+                "{{createdRestaurantId}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', function(){ pm.response.to.have.status(200); });",
+                  "const json = pm.response.json();",
+                  "pm.expect(String(json.id)).to.eql(pm.collectionVariables.get('createdRestaurantId'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Buscar restaurante inexistente - 404",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/restaurantes/999999",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "restaurantes",
+                "999999"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 404', function(){ pm.response.to.have.status(404); });",
+                  "const json = pm.response.json();",
+                  "pm.expect(json.detail).to.eql('Restaurante não encontrado');"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Listar restaurantes - sucesso",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/restaurantes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "restaurantes"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', function(){ pm.response.to.have.status(200); });",
+                  "const arr = pm.response.json();",
+                  "pm.expect(arr).to.be.an('array');"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Listar restaurantes por dono - sucesso",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/restaurantes/por-dono/{{createdOwnerId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "restaurantes",
+                "por-dono",
+                "{{createdOwnerId}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', function(){ pm.response.to.have.status(200); });",
+                  "const arr = pm.response.json();",
+                  "pm.expect(arr.some(r => String(r.id) === pm.collectionVariables.get('createdRestaurantId'))).to.eql(true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Atualizar restaurante - sucesso",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/restaurantes/{{createdRestaurantId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "restaurantes",
+                "{{createdRestaurantId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"{{updatedRestaurantName}}\",\n  \"endereco\": {\n    \"rua\": \"Rua Atualizada Restaurante\",\n    \"numero\": \"99\",\n    \"complemento\": \"Loja 5\",\n    \"bairro\": \"Centro\",\n    \"cidade\": \"São Paulo\",\n    \"estado\": \"SP\",\n    \"cep\": \"01111-000\"\n  },\n  \"tipoCozinha\": \"MEXICANA\",\n  \"horarioFuncionamento\": \"SEG-SAB 12:00-23:00\",\n  \"donoId\": \"{{createdOwnerId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', function(){ pm.response.to.have.status(200); });",
+                  "const json = pm.response.json();",
+                  "pm.expect(json.nome).to.eql(pm.collectionVariables.get('updatedRestaurantName'));",
+                  "pm.expect(json.endereco.rua).to.eql('Rua Atualizada Restaurante');"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Atualizar restaurante com dono cliente - 403",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/restaurantes/{{createdRestaurantId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "restaurantes",
+                "{{createdRestaurantId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"{{updatedRestaurantName}}\",\n  \"endereco\": {\n    \"rua\": \"Rua Atualizada Restaurante\",\n    \"numero\": \"99\",\n    \"complemento\": \"Loja 5\",\n    \"bairro\": \"Centro\",\n    \"cidade\": \"São Paulo\",\n    \"estado\": \"SP\",\n    \"cep\": \"01111-000\"\n  },\n  \"tipoCozinha\": \"MEXICANA\",\n  \"horarioFuncionamento\": \"SEG-SAB 12:00-23:00\",\n  \"donoId\": \"{{createdUserId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 403', function(){ pm.response.to.have.status(403); });",
+                  "const json = pm.response.json();",
+                  "pm.expect(json.detail).to.eql('O usuário informado não possui perfil de dono de restaurante');"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "05 - Itens do Cardápio",
+      "item": [
+        {
+          "name": "Cadastrar item cardápio - sucesso",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/itens-cardapio",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "itens-cardapio"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"restauranteId\": {{createdRestaurantId}},\n  \"nome\": \"{{createdItemName}}\",\n  \"descricao\": \"Descrição do prato runner\",\n  \"preco\": 49.9,\n  \"apenasConsumoNoLocal\": false,\n  \"caminhoFoto\": \"/fotos/prato-runner.png\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 201', function(){ pm.response.to.have.status(201); });",
+                  "const json = pm.response.json();",
+                  "pm.collectionVariables.set('createdItemId', String(json.id));",
+                  "pm.expect(String(json.restauranteId)).to.eql(pm.collectionVariables.get('createdRestaurantId'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Cadastrar item com restaurante inexistente - 404",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/itens-cardapio",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "itens-cardapio"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"restauranteId\": 999999,\n  \"nome\": \"Prato inválido\",\n  \"descricao\": \"Descrição\",\n  \"preco\": 19.9,\n  \"apenasConsumoNoLocal\": true,\n  \"caminhoFoto\": \"/fotos/invalido.png\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 404', function(){ pm.response.to.have.status(404); });",
+                  "const json = pm.response.json();",
+                  "pm.expect(json.detail).to.eql('Restaurante não encontrado');"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Cadastrar item inválido - validação",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/itens-cardapio",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "itens-cardapio"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"restauranteId\": {{createdRestaurantId}},\n  \"nome\": \"\",\n  \"descricao\": \"\",\n  \"preco\": -1,\n  \"apenasConsumoNoLocal\": false,\n  \"caminhoFoto\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 400', function(){ pm.response.to.have.status(400); });",
+                  "const json = pm.response.json();",
+                  "pm.expect(json.title).to.eql('Erro de validação');",
+                  "pm.expect(json.errors.nome).to.exist;",
+                  "pm.expect(json.errors.descricao).to.exist;",
+                  "pm.expect(json.errors.preco).to.exist;",
+                  "pm.expect(json.errors.caminhoFoto).to.exist;"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Buscar item por id - sucesso",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/itens-cardapio/{{createdItemId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "itens-cardapio",
+                "{{createdItemId}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', function(){ pm.response.to.have.status(200); });",
+                  "const json = pm.response.json();",
+                  "pm.expect(String(json.id)).to.eql(pm.collectionVariables.get('createdItemId'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Buscar item inexistente - 404",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/itens-cardapio/999999",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "itens-cardapio",
+                "999999"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 404', function(){ pm.response.to.have.status(404); });",
+                  "const json = pm.response.json();",
+                  "pm.expect(json.detail).to.eql('Item do cardápio não encontrado');"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Listar itens - sucesso",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/itens-cardapio",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "itens-cardapio"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', function(){ pm.response.to.have.status(200); });",
+                  "const arr = pm.response.json();",
+                  "pm.expect(arr).to.be.an('array');"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Listar itens por restaurante - sucesso",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/itens-cardapio/por-restaurante/{{createdRestaurantId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "itens-cardapio",
+                "por-restaurante",
+                "{{createdRestaurantId}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', function(){ pm.response.to.have.status(200); });",
+                  "const arr = pm.response.json();",
+                  "pm.expect(arr.some(i => String(i.id) === pm.collectionVariables.get('createdItemId'))).to.eql(true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Atualizar item cardápio - sucesso",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/itens-cardapio/{{createdItemId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "itens-cardapio",
+                "{{createdItemId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"restauranteId\": {{createdRestaurantId}},\n  \"nome\": \"{{updatedItemName}}\",\n  \"descricao\": \"Descrição atualizada\",\n  \"preco\": 59.9,\n  \"apenasConsumoNoLocal\": true,\n  \"caminhoFoto\": \"/fotos/prato-runner-atualizado.png\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', function(){ pm.response.to.have.status(200); });",
+                  "const json = pm.response.json();",
+                  "pm.expect(json.nome).to.eql(pm.collectionVariables.get('updatedItemName'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Atualizar item com restaurante inexistente - 404",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/itens-cardapio/{{createdItemId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "itens-cardapio",
+                "{{createdItemId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"restauranteId\": 999999,\n  \"nome\": \"{{updatedItemName}}\",\n  \"descricao\": \"Descrição atualizada\",\n  \"preco\": 59.9,\n  \"apenasConsumoNoLocal\": true,\n  \"caminhoFoto\": \"/fotos/prato-runner-atualizado.png\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 404', function(){ pm.response.to.have.status(404); });",
+                  "const json = pm.response.json();",
+                  "pm.expect(json.detail).to.eql('Restaurante não encontrado');"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "06 - Permissões e Limpeza",
+      "item": [
+        {
+          "name": "Login cliente criado - obter token",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"login\": \"{{createdUserLogin}}\",\n  \"senha\": \"{{createdUserPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', function(){ pm.response.to.have.status(200); });",
+                  "const json = pm.response.json();",
+                  "pm.collectionVariables.set('jwt_token', json.token);",
+                  "pm.expect(String(json.tipoUsuarioId)).to.eql(pm.collectionVariables.get('tipoClienteId'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Cliente tenta criar tipo usuário - 403",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/tipos-usuario",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "tipos-usuario"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"NEGADO_{{timestamp}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 403', function(){ pm.response.to.have.status(403); });",
+                  "const json = pm.response.json();",
+                  "pm.expect(json.title).to.eql('Acesso negado');",
+                  "pm.expect(json.detail).to.eql('Você não possui permissão para executar esta operação');"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Cliente tenta cadastrar usuário - 403",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/usuarios",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "usuarios"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Usuario Negado {{timestamp}}\",\n  \"email\": \"usuario.negado.{{timestamp}}@email.com\",\n  \"login\": \"usuario_negado_{{timestamp}}\",\n  \"senha\": \"Senha@123\",\n  \"tipoUsuarioId\": {{tipoClienteId}},\n  \"endereco\": {\n    \"rua\": \"Rua X\",\n    \"numero\": \"1\",\n    \"complemento\": \"\",\n    \"bairro\": \"Centro\",\n    \"cidade\": \"São Paulo\",\n    \"estado\": \"SP\",\n    \"cep\": \"01000-000\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 403', function(){ pm.response.to.have.status(403); });",
+                  "const json = pm.response.json();",
+                  "pm.expect(json.title).to.eql('Acesso negado');"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login seed dono novamente - sucesso",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"login\": \"{{seedOwnerLogin}}\",\n  \"senha\": \"{{seedOwnerPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', function(){ pm.response.to.have.status(200); });",
+                  "const json = pm.response.json();",
+                  "pm.collectionVariables.set('jwt_token', json.token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Excluir item cardápio - sucesso",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/itens-cardapio/{{createdItemId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "itens-cardapio",
+                "{{createdItemId}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 204', function(){ pm.response.to.have.status(204); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Excluir restaurante - sucesso",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/restaurantes/{{createdRestaurantId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "restaurantes",
+                "{{createdRestaurantId}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 204', function(){ pm.response.to.have.status(204); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Excluir tipo usuário em uso - conflito",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/tipos-usuario/{{tipoClienteId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "tipos-usuario",
+                "{{tipoClienteId}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 409', function(){ pm.response.to.have.status(409); });",
+                  "const json = pm.response.json();",
+                  "pm.expect(json.detail).to.include('associado a usuários');"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Excluir tipo usuário criado - sucesso",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/tipos-usuario/{{createdTipoUsuarioId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "tipos-usuario",
+                "{{createdTipoUsuarioId}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 204', function(){ pm.response.to.have.status(204); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Excluir usuário cliente criado - sucesso",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/usuarios/{{createdUserId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "usuarios",
+                "{{createdUserId}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 204', function(){ pm.response.to.have.status(204); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Excluir usuário dono criado - sucesso",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/usuarios/{{createdOwnerId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "usuarios",
+                "{{createdOwnerId}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 204', function(){ pm.response.to.have.status(204); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Validar exclusão do usuário cliente - 404",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{jwt_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/usuarios/{{createdUserId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "usuarios",
+                "{{createdUserId}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 404', function(){ pm.response.to.have.status(404); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }
